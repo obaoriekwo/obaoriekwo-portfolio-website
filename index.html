@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oba Oriekwo Portfolio</title>
+<meta name="description" content="Oba Oriekwo, Analytics Engineer and Data Analyst with UK and EU work rights, available across the UK and Europe. Data pipelines, dbt models and Power BI solutions across healthcare, operations and sales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the LuxStay look (cream pages, gold accents, near-black bands, Playfair headings) carrying a data portfolio; one visual world, so no dark-mode variant. */
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --gold-dark: #9A7230;
+  --gold-ink: #8A6420;
+  --dark: #0E0C09;
+  --dark2: #1A1710;
+  --dark3: #242118;
+  --cream: #FAF6EE;
+  --cream2: #F0E9D8;
+  --text: #2C2820;
+  --text-light: #6E6352;
+  --live: #2E9E5B;
+  --white: #FFFFFF;
+  --nav-h: 80px;
+  --disp: "Playfair Display", Georgia, "Times New Roman", serif;
+  --body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; overflow-x: clip; }
+body { font-family: var(--body); background: var(--cream); color: var(--text); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img, video { max-width: 100%; display: block; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { text-wrap: balance; }
+svg.i { width: 1em; height: 1em; flex: none; }
+#progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--gold-dark), var(--gold-light)); z-index: 1200; }
+
+/* ── NAV ── */
+#nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 5%; transition: background .4s, box-shadow .4s, height .3s; }
+#nav.scrolled { background: rgba(14,12,9,.92); backdrop-filter: blur(16px); box-shadow: 0 2px 30px rgba(0,0,0,.4); height: 68px; }
+.nav-logo { font: 900 1.55rem var(--disp); color: var(--gold); letter-spacing: -.5px; text-decoration: none; }
+.nav-logo span { color: var(--white); }
+.nav-links { display: flex; gap: 2.2rem; list-style: none; }
+.nav-links a { color: rgba(255,255,255,.85); text-decoration: none; font-size: .84rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; position: relative; transition: color .25s; }
+.nav-links a::after { content: ""; position: absolute; bottom: -5px; left: 0; right: 0; height: 1px; background: var(--gold); transform: scaleX(0); transition: transform .3s; }
+.nav-links a:hover, .nav-links a.active { color: var(--gold); }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+.nav-cta { background: var(--gold); color: var(--dark); padding: .65rem 1.4rem; border-radius: 4px; font-weight: 700; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; transition: background .25s, transform .2s; }
+.nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: 0; padding: 8px; z-index: 1001; }
+.hamburger span { width: 26px; height: 2px; background: var(--white); transition: transform .3s, opacity .3s; }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mobile-menu { position: fixed; inset: 0; background: var(--dark); z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.4rem; transform: translateX(100%); transition: transform .4s ease; }
+.mobile-menu.open { transform: none; }
+.mobile-menu a { font: 700 2rem var(--disp); color: var(--white); text-decoration: none; transition: color .2s; }
+.mobile-menu a:hover { color: var(--gold); }
+.mobile-menu a.gold { color: var(--gold); font-style: italic; }
+
+/* ── HERO ── */
+#hero { position: relative; min-height: min(86vh, 760px); overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--dark) url("assets/hero-trading.jpg") center / cover; padding: 112px 5% 72px; }
+#hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.hero-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(160deg, rgba(14,12,9,.78) 0%, rgba(14,12,9,.5) 60%, rgba(201,168,76,.18) 100%); }
+.hero-content { position: relative; z-index: 2; max-width: 960px; }
+.hero-eyebrow { display: inline-block; background: var(--gold); color: var(--dark); font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; padding: .45rem 1.2rem; border-radius: 2px; margin-bottom: 1.4rem; animation: fadeUp .8s .1s both; }
+.hero-hello { color: rgba(255,255,255,.8); font: italic 400 clamp(1.1rem, 2vw, 1.35rem) var(--disp); margin-bottom: .6rem; animation: fadeUp .8s .2s both; }
+.hero-title { font: 900 clamp(2.3rem, 5.4vw, 4.3rem)/1.08 var(--disp); color: var(--white); margin-bottom: 1.2rem; animation: fadeUp .8s .3s both; }
+.hero-title em { color: var(--gold); font-style: italic; }
+.hero-role { color: var(--gold-light); font-size: .9rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 1.4rem; min-height: 1.4em; animation: fadeUp .8s .4s both; }
+.hero-role .caret { display: inline-block; width: 2px; height: 1.05em; background: var(--gold-light); margin-left: 3px; vertical-align: -0.15em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.hero-sub { color: rgba(255,255,255,.85); font-size: 1.06rem; line-height: 1.7; max-width: 640px; margin: 0 auto 1.4rem; animation: fadeUp .8s .5s both; }
+.hero-stack { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; margin: 0 auto 1.1rem; max-width: 720px; animation: fadeUp .8s .55s both; }
+.hero-stack span { font-size: .78rem; font-weight: 600; color: var(--white); background: rgba(255,255,255,.08); border: 1px solid rgba(201,168,76,.45); padding: .32rem .8rem; border-radius: 20px; backdrop-filter: blur(4px); }
+.hero-avail { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.4rem; margin-bottom: 1.8rem; color: rgba(255,255,255,.9); font-size: .88rem; font-weight: 500; animation: fadeUp .8s .6s both; }
+.hero-avail span { display: inline-flex; align-items: center; gap: .4rem; }
+.hero-avail svg { color: var(--gold-light); }
+.hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeUp .8s .6s both; }
+.btn-primary, .btn-outline, .btn-dark { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; padding: .95rem 2.1rem; border-radius: 4px; font: 700 .86rem var(--body); letter-spacing: .07em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: all .25s; }
+.btn-primary { background: var(--gold); color: var(--dark); border: 0; }
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,.35); }
+.btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,.5); }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+.btn-dark { background: var(--dark); color: var(--white); border: 0; }
+.btn-dark:hover { background: var(--gold); color: var(--dark); transform: translateY(-2px); }
+.hero-scroll { position: absolute; bottom: 1.8rem; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: .5rem; color: rgba(255,255,255,.55); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; animation: bounce 2s infinite; }
+.scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, transparent, var(--gold)); }
+.vid-toggle { position: absolute; right: 5%; bottom: 2rem; z-index: 3; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(201,168,76,.45); background: rgba(14,12,9,.5); color: var(--gold); cursor: pointer; display: grid; place-items: center; font-size: 13px; transition: all .25s; }
+.vid-toggle:hover { background: var(--gold); color: var(--dark); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+
+/* ── SECTIONS ── */
+section { padding: 100px 5%; }
+.inner { max-width: 1240px; margin: 0 auto; }
+.section-label { font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-ink); display: block; margin-bottom: .8rem; }
+.on-dark .section-label { color: var(--gold-light); }
+.section-title { font: 900 clamp(2rem, 4vw, 3.2rem)/1.1 var(--disp); color: var(--dark); margin-bottom: 1rem; }
+.section-title em { color: var(--gold); font-style: italic; }
+.on-dark .section-title { color: var(--white); }
+.section-desc { color: var(--text-light); font-size: 1.02rem; max-width: 580px; line-height: 1.8; }
+.on-dark .section-desc { color: rgba(255,255,255,.55); }
+
+/* ── STATS BAND ── */
+#stats { background: var(--dark); padding: 56px 5%; display: flex; justify-content: center; flex-wrap: wrap; gap: 3rem 4.5rem; }
+.stat { text-align: center; }
+.stat-num { font: 900 3rem/1 var(--disp); color: var(--gold); display: block; font-variant-numeric: tabular-nums; }
+.stat-label { color: rgba(255,255,255,.55); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; margin-top: .5rem; }
+
+.rtw-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .55rem 1rem; margin: .4rem 0 2rem; padding: 1.1rem 1.2rem; background: var(--white); border-radius: 12px; border: 1px solid rgba(201,168,76,.3); }
+.rtw-list li { display: flex; align-items: center; gap: .5rem; font-size: .88rem; font-weight: 600; color: var(--dark); }
+.rtw-list svg { color: var(--gold-dark); flex: none; }
+@media (max-width: 560px) { .rtw-list { grid-template-columns: 1fr; } }
+
+/* ── EXPERIENCE ── */
+#experience { background: var(--white); }
+.jobs { display: grid; gap: 1.4rem; margin-top: 3rem; }
+.job { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; padding: 1.8rem 2rem; border-radius: 14px; background: var(--cream); border-left: 4px solid var(--gold); }
+.job.minor { border-left-color: var(--cream2); }
+.job-when { color: var(--gold-ink); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.job-org { color: var(--text-light); font-size: .9rem; margin-top: .35rem; }
+.job-role { font: 700 1.3rem/1.25 var(--disp); color: var(--dark); margin-bottom: .7rem; }
+.job ul { padding-left: 1.1rem; color: var(--text-light); font-size: .93rem; line-height: 1.7; }
+.job li + li { margin-top: .35rem; }
+.job li::marker { color: var(--gold); }
+.job li b { color: var(--dark); font-weight: 600; }
+.job .chips { margin-top: 1rem; }
+.job .chip { color: var(--gold-ink); border-color: rgba(201,168,76,.4); background: var(--white); }
+
+/* ── PROJECTS ── */
+#projects { background: var(--cream); }
+.head-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3.5rem; }
+.filter-tabs { display: flex; gap: .5rem; flex-wrap: wrap; }
+.filter-tab { padding: .55rem 1.2rem; border-radius: 30px; border: 1.5px solid var(--cream2); background: var(--white); color: var(--text-light); font: 500 .84rem var(--body); cursor: pointer; transition: all .25s; }
+.filter-tab:hover { border-color: var(--gold); color: var(--dark); }
+.filter-tab[aria-pressed="true"] { background: var(--gold); color: var(--dark); border-color: var(--gold); font-weight: 600; }
+.filter-tab .n { opacity: .6; margin-left: 4px; font-size: .78em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 2rem; }
+.card { background: var(--white); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,.07); display: grid; grid-template-rows: subgrid; grid-row: span 9; row-gap: 0; align-content: start; transition: transform .3s, box-shadow .3s; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,.12); }
+.card.hide { display: none; }
+.pop { animation: pop .45s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.gallery { position: relative; height: 175px; overflow: hidden; background: radial-gradient(ellipse at 85% 0%, rgba(201,168,76,.28), transparent 60%), linear-gradient(150deg, var(--dark3), var(--dark)); color: var(--white); }
+.gallery .art { position: absolute; inset: 0; transition: transform .6s; }
+.card:hover .gallery .art { transform: scale(1.05); }
+.gallery img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.badge { position: absolute; top: 14px; left: 14px; z-index: 3; background: var(--gold); color: var(--dark); font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: .3rem .8rem; border-radius: 3px; }
+.status { position: absolute; top: 14px; right: 14px; z-index: 3; padding: .3rem .8rem; border-radius: 3px; font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--live); display: inline-flex; align-items: center; gap: .4rem; }
+.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.status.case { background: rgba(14,12,9,.78); backdrop-filter: blur(6px); }
+.t-flow { position: absolute; inset: 56px 22px 26px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+.t-flow div { display: flex; align-items: center; gap: 10px; padding: 7px 11px; border-radius: 8px; background: rgba(255,255,255,.05); border: 1px solid rgba(201,168,76,.18); font-size: .8rem; font-weight: 500; }
+.t-flow small { margin-left: auto; color: rgba(255,255,255,.55); font-size: .72rem; }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.c-bronze { background: #b0703c; } .c-silver { background: #c9c6bd; } .c-gold { background: var(--gold); } .c-cream { background: var(--cream); }
+.t-bars { position: absolute; inset: 62px 26px 28px; display: flex; align-items: flex-end; gap: 9px; border-bottom: 1px solid rgba(201,168,76,.3); }
+.t-bars span { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, rgba(250,246,238,.75), rgba(250,246,238,.12)); }
+.t-bars span.hi { background: linear-gradient(180deg, var(--gold-light), rgba(201,168,76,.2)); }
+.card-body { display: contents; }
+.card .card-body > * { margin-left: 1.6rem; margin-right: 1.6rem; }
+.card .card-body > .card-name { margin-top: 1.4rem; }
+.card .card-body > .arch { align-self: start; }
+.card .card-body > .card-actions { margin-bottom: 1.6rem; align-self: end; }
+@supports not (grid-template-rows: subgrid) { .card { display: flex; flex-direction: column; } .card .card-body > .metric { margin-top: auto; } }
+.card-name { font: 700 1.3rem/1.25 var(--disp); color: var(--dark); margin-bottom: .35rem; }
+.card-loc { color: var(--text-light); font-size: .82rem; margin-bottom: 1rem; display: flex; align-items: center; gap: .4rem; }
+.card-loc svg { color: var(--gold); }
+.card-desc { color: var(--text-light); font-size: .9rem; line-height: 1.65; margin-bottom: .7rem; }
+.card-desc b { display: block; color: var(--gold-ink); font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .15rem; }
+.arch { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin: .2rem 0 1rem; padding: .7rem .8rem; border-radius: 10px; background: var(--dark); }
+.arch b { width: 100%; color: var(--gold-light); font-size: .64rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: .15rem; }
+.arch span { font-size: .74rem; font-weight: 600; color: var(--white); background: rgba(201,168,76,.16); border: 1px solid rgba(201,168,76,.35); padding: .2rem .55rem; border-radius: 6px; }
+.arch i { color: var(--gold); font-style: normal; font-size: .8rem; }
+.feats { display: flex; gap: .45rem .9rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+.feat { font-size: .78rem; color: var(--text-light); display: flex; align-items: center; gap: .35rem; }
+.feat::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+.metric { display: flex; align-items: baseline; gap: .45rem; margin-bottom: 1.2rem; padding-top: .2rem; align-self: end; }
+.metric-num { font: 900 1.6rem var(--disp); color: var(--gold-dark); }
+.metric-unit { color: var(--text-light); font-size: .82rem; }
+.metric.scorecard { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+.metric.scorecard > div { display: flex; flex-direction: column; gap: .1rem; padding-left: .6rem; border-left: 2px solid var(--gold); }
+.metric.scorecard .metric-num { font-size: 1.35rem; line-height: 1.1; }
+.metric.scorecard .metric-unit { font-size: .74rem; line-height: 1.3; }
+.card-actions { display: flex; gap: .8rem; }
+.btn-book { flex: 1; background: var(--dark); color: var(--white); border: 0; padding: .78rem 1rem; border-radius: 8px; font: 600 .86rem var(--body); cursor: pointer; transition: all .25s; text-align: center; }
+.btn-book:hover { background: var(--gold); color: var(--dark); }
+.btn-cal { background: var(--cream2); color: var(--text); border: 0; padding: .78rem 1rem; border-radius: 8px; font: 600 .86rem var(--body); cursor: pointer; transition: all .25s; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; }
+.btn-cal:hover { background: var(--gold-light); }
+.btn-gh { width: 46px; flex: none; justify-content: center; padding: .78rem 0; font-size: 1.05rem; }
+.cv-btn { display: inline-flex; align-items: center; gap: .6rem; margin-top: 2rem; background: var(--gold); color: var(--dark); padding: 1rem 2rem; border-radius: 10px; font: 700 .9rem var(--body); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; transition: all .25s; }
+.cv-btn:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,.35); }
+
+/* ── HOW I WORK ── */
+#skills + #how, #how { border-top: 1px solid rgba(201,168,76,.14); background: var(--dark); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 2.5rem; margin-top: 4rem; }
+.step { position: relative; text-align: center; }
+.step::after { content: ""; position: absolute; top: 36px; left: calc(50% + 44px); right: calc(-50% + 44px); height: 1px; background: linear-gradient(to right, var(--gold-dark), transparent); }
+.step:last-child::after { display: none; }
+.step-num { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--gold-dark); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.4rem; font: 900 1.55rem var(--disp); color: var(--gold); background: rgba(201,168,76,.08); transition: all .3s; }
+.step:hover .step-num { background: var(--gold); color: var(--dark); transform: scale(1.08); }
+.step-title { color: var(--white); font-weight: 600; font-size: 1rem; margin-bottom: .6rem; }
+.step-desc { color: rgba(255,255,255,.55); font-size: .86rem; line-height: 1.7; }
+.step-tools { margin-top: .7rem; color: var(--gold-light); font-size: .74rem; letter-spacing: .06em; }
+
+/* ── ABOUT ── */
+#about { background: var(--cream2); }
+.about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.about-text p { color: var(--text-light); line-height: 1.85; margin-top: 1rem; max-width: 60ch; }
+.focus-list { display: flex; flex-direction: column; gap: .8rem; margin-top: 2rem; }
+.focus-item { padding: 1rem 1.4rem; border-radius: 10px; border: 2px solid transparent; background: var(--white); display: flex; justify-content: space-between; align-items: center; gap: 1rem; transition: border-color .25s, transform .25s; }
+.focus-item:hover { border-color: var(--gold); transform: translateX(4px); }
+.focus-name { font-weight: 600; font-size: .95rem; }
+.focus-sub { color: var(--text-light); font-size: .8rem; margin-top: 2px; }
+.focus-pill { font-size: .74rem; font-weight: 600; padding: .28rem .75rem; border-radius: 20px; background: rgba(201,168,76,.15); color: var(--gold-ink); white-space: nowrap; }
+.photo-card { background: var(--white); border-radius: 18px; padding: 1.2rem; box-shadow: 0 4px 24px rgba(0,0,0,.06); position: relative; max-width: 470px; width: 100%; justify-self: center; }
+.photo-frame { position: relative; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: radial-gradient(ellipse at 80% 10%, rgba(201,168,76,.35), transparent 60%), linear-gradient(150deg, var(--dark3), var(--dark)); }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.photo-frame:hover img { transform: scale(1.04); }
+.photo-fallback { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: .8rem; }
+.photo-fallback b { font: italic 900 6.5rem/1 var(--disp); color: var(--gold); }
+.photo-fallback small { color: rgba(255,255,255,.6); font-size: .78rem; letter-spacing: .06em; }
+.photo-meta { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem .4rem .3rem; }
+.photo-meta b { font: 700 1.15rem var(--disp); display: block; }
+.photo-meta span { color: var(--text-light); font-size: .82rem; }
+.open-pill { background: rgba(46,158,91,.12); color: var(--live); font-size: .74rem; font-weight: 700; padding: .32rem .8rem; border-radius: 20px; white-space: nowrap; display: inline-flex; align-items: center; gap: .4rem; }
+.open-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--live); }
+.exp-badge { position: absolute; left: -22px; top: 36px; background: var(--dark); color: var(--white); border-radius: 12px; padding: .9rem 1.1rem; box-shadow: 0 10px 30px rgba(0,0,0,.25); border-left: 4px solid var(--gold); }
+.exp-badge b { font: 900 1.9rem/1 var(--disp); color: var(--gold); display: block; }
+.exp-badge span { font-size: .74rem; color: rgba(255,255,255,.7); letter-spacing: .06em; text-transform: uppercase; }
+
+/* ── SKILLS ── */
+#skills { background: var(--dark); }
+.skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.6rem; margin-top: 3.4rem; }
+.skill-card { background: var(--dark3); border-radius: 14px; padding: 1.8rem; border: 1px solid rgba(201,168,76,.15); transition: border-color .25s, transform .25s; }
+.skill-card:hover { border-color: rgba(201,168,76,.5); transform: translateY(-4px); }
+.skill-icon { width: 46px; height: 46px; border-radius: 12px; background: rgba(201,168,76,.12); color: var(--gold); display: grid; place-items: center; font-size: 1.25rem; margin-bottom: 1.1rem; }
+.skill-card h3 { font: 700 1.2rem var(--disp); color: var(--white); margin-bottom: .4rem; }
+.skill-card p { color: rgba(255,255,255,.55); font-size: .86rem; line-height: 1.7; margin-bottom: 1.1rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.chip { font-size: .76rem; font-weight: 500; color: var(--gold-light); border: 1px solid rgba(201,168,76,.3); padding: .25rem .7rem; border-radius: 20px; }
+
+/* ── CONTACT ── */
+#contact { background: var(--cream); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start; }
+.contact-item { display: flex; gap: 1.2rem; align-items: center; margin-bottom: 1.6rem; }
+.contact-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(201,168,76,.14); display: grid; place-items: center; font-size: 1.15rem; flex-shrink: 0; color: var(--gold-dark); }
+.contact-label { font-size: .76rem; text-transform: uppercase; letter-spacing: .1em; color: var(--text-light); margin-bottom: .2rem; }
+.contact-value { font-weight: 600; color: var(--dark); font-size: .98rem; overflow-wrap: anywhere; }
+.contact-value a { color: var(--dark); text-decoration: none; }
+.contact-value a:hover { color: var(--gold-dark); }
+.copy { margin-left: auto; font: 600 .74rem var(--body); color: var(--text-light); background: var(--white); border: 1.5px solid var(--cream2); border-radius: 20px; padding: .3rem .8rem; cursor: pointer; }
+.copy:hover { border-color: var(--gold); color: var(--dark); }
+.social-title { font-size: .76rem; text-transform: uppercase; letter-spacing: .1em; color: var(--text-light); margin: 2rem 0 1rem; }
+.social-links { display: flex; gap: 1rem; }
+.social-link { width: 48px; height: 48px; border-radius: 12px; border: 1.5px solid var(--cream2); display: grid; place-items: center; text-decoration: none; font-size: 1.2rem; color: var(--text); background: var(--white); transition: all .25s; }
+.social-link:hover { transform: translateY(-3px); color: #fff; }
+.social-link.li:hover { background: #0A66C2; border-color: #0A66C2; }
+.social-link.gh:hover { background: #24292f; border-color: #24292f; }
+.social-link.em:hover { background: var(--gold); border-color: var(--gold); color: var(--dark); }
+.contact-form { background: var(--white); border-radius: 20px; padding: 2.5rem; box-shadow: 0 8px 40px rgba(0,0,0,.07); }
+.contact-form h3 { font: 700 1.45rem var(--disp); margin-bottom: .4rem; }
+.form-sub { color: var(--text-light); font-size: .88rem; margin-bottom: 1.6rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+.form-group label { font-size: .78rem; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: .08em; }
+.form-group input, .form-group select, .form-group textarea { padding: .85rem 1.1rem; border: 1.5px solid var(--cream2); border-radius: 10px; font: .92rem var(--body); color: var(--text); background: var(--cream); outline: none; transition: border-color .25s, box-shadow .25s; width: 100%; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,.15); }
+.form-group textarea { height: 120px; resize: vertical; }
+.form-group .error { border-color: #C0392B; }
+.field-error { font-size: .74rem; color: #C0392B; display: none; }
+.field-error.show { display: block; }
+.btn-submit { width: 100%; background: var(--gold); color: var(--dark); border: 0; padding: 1rem; border-radius: 10px; font: 700 .9rem var(--body); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: all .25s; margin-top: .4rem; display: flex; align-items: center; justify-content: center; gap: .6rem; }
+.btn-submit:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,.3); }
+.form-note { text-align: center; color: var(--text-light); font-size: .78rem; margin-top: 1rem; }
+.form-note a { color: var(--gold-dark); }
+
+/* ── FOOTER ── */
+footer { background: var(--dark); padding: 60px 5% 30px; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; max-width: 1240px; margin-left: auto; margin-right: auto; }
+.footer-logo { font: 900 1.8rem var(--disp); color: var(--gold); margin-bottom: 1rem; }
+.footer-logo span { color: #fff; }
+.footer-desc { color: rgba(255,255,255,.5); font-size: .86rem; line-height: 1.8; max-width: 300px; }
+.footer-col-title { color: var(--white); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1.2rem; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: .7rem; }
+.footer-links a { color: rgba(255,255,255,.5); font-size: .86rem; text-decoration: none; transition: color .2s; overflow-wrap: anywhere; }
+.footer-links a:hover { color: var(--gold); }
+.footer .social-link, footer .social-link { background: transparent; border-color: rgba(255,255,255,.15); color: rgba(255,255,255,.6); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; max-width: 1240px; margin: 0 auto; }
+.footer-copy { color: rgba(255,255,255,.4); font-size: .8rem; }
+.footer-copy a { color: var(--gold); text-decoration: none; }
+
+/* ── MODAL ── */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 1rem; backdrop-filter: blur(4px); }
+.modal-overlay.open { display: flex; }
+.modal { background: var(--white); border-radius: 20px; max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; animation: modalIn .35s cubic-bezier(.34,1.56,.64,1); }
+@keyframes modalIn { from { opacity: 0; transform: scale(.9) translateY(20px); } }
+.modal-header { padding: 1.8rem 2rem 1.2rem; border-bottom: 1px solid var(--cream2); display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.modal-kicker { font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: .35rem; }
+.modal-title { font: 700 1.55rem/1.2 var(--disp); }
+.modal-close { background: var(--cream2); border: 0; width: 38px; height: 38px; border-radius: 8px; cursor: pointer; font-size: 1rem; color: var(--text-light); transition: all .2s; flex: none; display: grid; place-items: center; }
+.modal-close:hover { background: var(--dark); color: #fff; }
+.modal-media { position: relative; height: 230px; margin: 1.5rem 2rem 0; border-radius: 12px; overflow: hidden; background: radial-gradient(ellipse at 85% 0%, rgba(201,168,76,.28), transparent 60%), linear-gradient(150deg, var(--dark3), var(--dark)); color: #fff; }
+.modal-media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.modal-body { padding: 1.5rem 2rem 2rem; }
+.modal-body > p { color: var(--text-light); line-height: 1.8; }
+.modal-points { margin: 1rem 0 1.2rem; padding-left: 1.2rem; color: var(--text-light); line-height: 1.7; font-size: .93rem; }
+.modal-points li + li { margin-top: .45rem; }
+.modal-points li::marker { color: var(--gold); }
+.modal-tags { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+.modal-tag { display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; color: var(--text-light); padding: .38rem .8rem; background: var(--cream); border-radius: 6px; }
+.modal-links { display: flex; flex-wrap: wrap; gap: .7rem; }
+.modal-links .btn-primary, .modal-links .btn-dark { padding: .8rem 1.4rem; font-size: .8rem; }
+.btn-disabled { opacity: .55; cursor: default; border: 1.5px dashed var(--text-light); background: none; color: var(--text-light); }
+.modal-note { display: block; margin-top: 1rem; color: var(--text-light); font-size: .8rem; }
+
+/* ── TOAST + BACK TO TOP ── */
+#toast { position: fixed; bottom: 2rem; left: 50%; z-index: 3000; background: var(--dark); color: var(--white); padding: 1rem 1.5rem; border-radius: 12px; font-size: .9rem; font-weight: 500; box-shadow: 0 8px 32px rgba(0,0,0,.25); transform: translate(-50%, 120px); opacity: 0; transition: all .4s cubic-bezier(.34,1.56,.64,1); display: flex; align-items: center; gap: .8rem; border-left: 4px solid var(--gold); max-width: calc(100% - 2rem); }
+#toast.show { transform: translate(-50%, 0); opacity: 1; }
+#btt { position: fixed; right: 1.6rem; bottom: 1.6rem; z-index: 900; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--gold); color: var(--dark); cursor: pointer; display: grid; place-items: center; font-size: 1.05rem; box-shadow: 0 8px 24px rgba(201,168,76,.4); opacity: 0; transform: translateY(16px); pointer-events: none; transition: all .3s; }
+#btt.show { opacity: 1; transform: none; pointer-events: auto; }
+#btt:hover { background: var(--gold-light); }
+
+/* ── REVEAL (only below-the-fold elements start hidden) ── */
+.reveal { transition: opacity .7s, transform .7s; }
+.reveal.pending { opacity: 0; transform: translateY(40px); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .about-wrap, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .nav-links, #nav > .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .step::after { display: none; }
+  .exp-badge { left: -8px; }
+  .job { grid-template-columns: 1fr; gap: .6rem; padding: 1.5rem; }
+}
+@media (max-width: 600px) {
+  section { padding: 72px 5%; }
+  .footer-top { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  #stats { gap: 2rem 2.5rem; }
+  .stat-num { font-size: 2.4rem; }
+  .contact-form { padding: 1.6rem; }
+  .exp-badge { left: 10px; top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal.pending { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></symbol>
+  <symbol id="i-li" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4 0-3.2-1.95-3.2S12.8 13.5 12.8 15.1V21H9z"/></symbol>
+</svg>
+
+<!-- NAV -->
+<nav id="nav" aria-label="Main">
+  <a href="#hero" class="nav-logo">Oba<span>Oriekwo</span></a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#how">How I Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+  <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#how">How I Work</a>
+  <a href="#contact" class="gold">Hire Me</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero-trading.jpg" aria-hidden="true">
+    <source src="assets/hero-trading.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">UK &amp; EU work rights · Available across the UK &amp; Europe</div>
+    <p class="hero-hello">Hello, I'm Oba Oriekwo</p>
+    <h1 class="hero-title">Analytics Engineer building <em>trusted</em> data products</h1>
+    <p class="hero-role">Analytics Engineer · BI Engineer · Data Analyst</p>
+    <p class="hero-sub">4+ years designing data pipelines, dbt models and Power BI solutions that turn raw operational data into trusted business decisions, across healthcare, operations, sales and e-commerce.</p>
+    <div class="hero-stack" aria-label="Core tools"><span>SQL</span><span>Python</span><span>dbt</span><span>Power BI</span><span>Airflow</span><span>Kafka</span><span>PostgreSQL</span><span>AWS</span><span>GCP</span><span>Azure</span><span>Databricks</span></div>
+    <div class="hero-avail">
+      <span><svg class="i"><use href="#i-check"/></svg>Finnish citizen, EU right to work</span>
+      <span><svg class="i"><use href="#i-check"/></svg>UK pre-settled status</span>
+      <span><svg class="i"><use href="#i-check"/></svg>No visa sponsorship needed</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="cv/Oba_Oriekwo_CV.pdf" class="btn-outline" data-cv download target="_blank" rel="noopener"><svg class="i"><use href="#i-dl"/></svg>Download CV</a>
+    </div>
+  </div>
+    <button class="vid-toggle" id="vidToggle" type="button" aria-label="Pause background video"><svg class="i" id="icoVid"><use href="#i-pause"/></svg></button>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stat"><span class="stat-num">99.9%</span><div class="stat-label">Data integrity on millions of records</div></div>
+  <div class="stat"><span class="stat-num"><span data-target="750">750</span>+</span><div class="stat-label">Daily source files processed</div></div>
+  <div class="stat"><span class="stat-num" data-target="92">92</span><div class="stat-label">Automated data checks</div></div>
+  <div class="stat"><span class="stat-num"><span data-target="5000">5,000</span>+</span><div class="stat-label">Product catalogue in scope</div></div>
+</div>
+
+<main>
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="inner">
+    <div class="reveal">
+      <span class="section-label">Career</span>
+      <h2 class="section-title">Professional <em>Experience</em></h2>
+      <p class="section-desc">Over four years in data roles, building pipelines, dashboards and quality checks that teams rely on.</p>
+    </div>
+    <div class="jobs">
+      <article class="job reveal">
+        <div><div class="job-when">Nov 2026 – Present</div><div class="job-org">Triptek Ky · Finland</div></div>
+        <div>
+          <h3 class="job-role">Analytics Engineer, E-commerce</h3>
+          <ul>
+            <li>Audit and baseline performance for an online store with <b>5,000+ products</b> in GA4 and Search Console: traffic, product and category pages, and the purchase journey.</li>
+            <li>Analyse the <b>checkout funnel</b> to pinpoint where shoppers drop off, and recommend changes that lift conversion.</li>
+            <li>Measure <b>ROAS</b> for each Google Ads and Shopping campaign, and keep the 5,000+ product feed in Merchant Center accurate, so ad spend goes where it pays back.</li>
+          </ul>
+          <div class="chips"><span class="chip">GA4</span><span class="chip">Google Search Console</span><span class="chip">Google Ads</span><span class="chip">Merchant Center</span><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">Power BI</span><span class="chip">Excel</span><span class="chip">Funnel analysis</span></div>
+        </div>
+      </article>
+      <article class="job reveal">
+        <div><div class="job-when">Jan 2025 – Oct 2026</div><div class="job-org">Verso Vision · Finland</div></div>
+        <div>
+          <h3 class="job-role">AI Data Analyst</h3>
+          <ul>
+            <li><b>Processed millions of patient-monitoring records with 99.9% data integrity</b>, through Python and SQL ETL pipelines feeding downstream analytics.</li>
+            <li>Designed Power BI and Grafana dashboards that clinical and operations teams used as decision-support tools.</li>
+            <li>Applied statistical and machine-learning methods to find trends and anomalies, such as alarm-rate variance by shift and device type.</li>
+            <li>Built data-cleaning and quality-check workflows so every analysis starts from accurate, consistent inputs.</li>
+          </ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">ETL</span><span class="chip">Power BI</span><span class="chip">Grafana</span><span class="chip">scikit-learn</span></div>
+        </div>
+      </article>
+      <article class="job reveal">
+        <div><div class="job-when">Apr 2022 – Nov 2024</div><div class="job-org">Meyerfeld Consulting</div></div>
+        <div>
+          <h3 class="job-role">Data Analyst</h3>
+          <ul>
+            <li>Analysed complex datasets to answer business questions for project leads and <b>global clients</b>.</li>
+            <li>Built interactive Power BI dashboards and reports for stakeholders at every level of the organisation.</li>
+            <li>Wrote SQL to extract, join and shape data from multiple sources for reporting and analysis.</li>
+            <li>Introduced process improvements that made analysis more efficient, consistent and accurate, within Agile/Scrum delivery.</li>
+          </ul>
+          <div class="chips"><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Stakeholder reporting</span><span class="chip">Agile</span></div>
+        </div>
+      </article>
+      <article class="job minor reveal">
+        <div><div class="job-when">Mar 2020 – Jul 2022</div><div class="job-org">Tester Work · uTest</div></div>
+        <div>
+          <h3 class="job-role">QA &amp; Software Test Engineer</h3>
+          <ul>
+            <li>Designed API test-automation frameworks in Python, Robot Framework and Postman, the testing discipline behind my data-quality work today.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="inner">
+    <div class="head-row reveal">
+      <div>
+        <span class="section-label">Portfolio</span>
+        <h2 class="section-title">Selected <em>Projects</em></h2>
+        <p class="section-desc">Six projects across data engineering, business intelligence and analytics, each with the problem, the architecture and the result. All patient data is synthetic.</p>
+      </div>
+      <div class="filter-tabs" id="tabs" role="group" aria-label="Filter projects"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <noscript><p class="section-desc">Project cards need JavaScript. See all projects on <a href="https://github.com/obaoriekwo?tab=repositories">GitHub</a>.</p></noscript>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="inner about-wrap">
+    <div class="reveal">
+      <span class="section-label">About Me</span>
+      <h2 class="section-title">Analytics Engineer &amp; <em>Data Analyst</em></h2>
+      <div class="about-text">
+        <p>I'm an Analytics Engineer and Data Analyst with over four years of experience designing data pipelines, analytical models and business intelligence solutions. My work spans healthcare, operations, sales and e-commerce analytics, helping organisations turn raw data into trusted decisions.</p>
+        <p>I care about clean, tested data models and dashboards that answer a real question. My recent work ranges from a dbt and Airflow platform with 85 data tests to Power BI dashboards on hospital capacity and readmissions.</p>
+      </div>
+      <div class="focus-list">
+        <div class="focus-item"><div><div class="focus-name">Analytics engineering</div><div class="focus-sub">dbt, Airflow, Kafka, medallion data lakes</div></div><span class="focus-pill">4 projects</span></div>
+        <div class="focus-item"><div><div class="focus-name">BI &amp; reporting</div><div class="focus-sub">Power BI, DAX, star schemas</div></div><span class="focus-pill">2 projects</span></div>
+        <div class="focus-item"><div><div class="focus-name">Healthcare &amp; operations analytics</div><div class="focus-sub">Readmissions, capacity, airport operations</div></div><span class="focus-pill">4 projects</span></div>
+      </div>
+    </div>
+    <div class="photo-card reveal">
+      <div class="photo-frame">
+        <div class="photo-fallback" id="photoFallback"><b>OO</b><small>Add photo: assets/photo.jpg</small></div>
+        <img id="photo" src="assets/photo.jpg" alt="Portrait of Oba Oriekwo" hidden>
+      </div>
+      <div class="exp-badge"><b>4+</b><span>Years in data</span></div>
+      <div class="photo-meta">
+        <div><b>Oba Oriekwo</b><span>Analytics Engineer · UK &amp; Europe</span></div>
+        <span class="open-pill">Open to hire</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="on-dark">
+  <div class="inner">
+    <div style="text-align:center" class="reveal">
+      <span class="section-label">Toolkit</span>
+      <h2 class="section-title">Skills &amp; <em>Technologies</em></h2>
+      <p class="section-desc" style="margin:0 auto">Grouped by where they sit in the data workflow, with the projects that use them.</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card reveal"><div class="skill-icon"><svg class="i"><use href="#i-db"/></svg></div><h3>Data &amp; SQL</h3><p>Querying, cleaning and modelling data. Used in HealthFlow, DVDRental and AeroLake.</p><div class="chips"><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">PostgreSQL</span><span class="chip">Star schema</span></div></div>
+      <div class="skill-card reveal"><div class="skill-icon"><svg class="i"><use href="#i-layers"/></svg></div><h3>Data Engineering</h3><p>Batch and streaming pipelines with tests at every stage. HealthFlow runs 92 automated checks; Fleetline streams events through Kafka and Spark.</p><div class="chips"><span class="chip">dbt</span><span class="chip">Airflow</span><span class="chip">Apache Kafka</span><span class="chip">Spark Streaming</span><span class="chip">ETL / ELT</span><span class="chip">Medallion</span><span class="chip">Parquet</span><span class="chip">Flask APIs</span></div></div>
+      <div class="skill-card reveal"><div class="skill-icon"><svg class="i"><use href="#i-chart"/></svg></div><h3>BI &amp; Reporting</h3><p>Dashboards and measurement built around KPIs. Used in the hospital dashboards and in e-commerce analytics at Triptek.</p><div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">KPI design</span><span class="chip">GA4</span><span class="chip">Google Ads</span><span class="chip">Search Console</span></div></div>
+      <div class="skill-card reveal"><div class="skill-icon"><svg class="i"><use href="#i-cloud"/></svg></div><h3>Cloud &amp; DevOps</h3><p>Cloud data platforms, governance and automation. AWS used in AeroLake, Google Cloud in IRONSIGHT, CI/CD in HealthFlow.</p><div class="chips"><span class="chip">AWS S3</span><span class="chip">AWS Glue</span><span class="chip">Athena</span><span class="chip">IAM</span><span class="chip">Google Cloud (GCP)</span><span class="chip">BigQuery</span><span class="chip">Cloud Storage</span><span class="chip">Docker</span><span class="chip">Azure</span><span class="chip">Databricks</span><span class="chip">Spark</span><span class="chip">GitHub Actions</span><span class="chip">Git</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW I WORK -->
+<section id="how" class="on-dark">
+  <div class="inner">
+    <div style="text-align:center" class="reveal">
+      <span class="section-label">My Process</span>
+      <h2 class="section-title">How I <em>Work</em></h2>
+      <p class="section-desc" style="margin:0 auto">From a vague business question to a dashboard people trust, in five steps.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="step-num">01</div><div class="step-title">Frame the question</div><div class="step-desc">Agree on the decision the data should support and the KPIs that measure it.</div><div class="step-tools">Stakeholder interviews · KPI design</div></div>
+      <div class="step"><div class="step-num">02</div><div class="step-title">Ingest &amp; clean</div><div class="step-desc">Land raw files untouched, then cleanse, deduplicate and quarantine bad records.</div><div class="step-tools">Python · S3 · Power Query</div></div>
+      <div class="step"><div class="step-num">03</div><div class="step-title">Model &amp; test</div><div class="step-desc">Build star schemas and marts, and test every model so each metric is defined once.</div><div class="step-tools">SQL · dbt · PostgreSQL</div></div>
+      <div class="step"><div class="step-num">04</div><div class="step-title">Visualise</div><div class="step-desc">Design dashboards around the questions, with DAX measures that stay consistent.</div><div class="step-tools">Power BI · DAX · web dashboards</div></div>
+      <div class="step"><div class="step-num">05</div><div class="step-title">Automate &amp; monitor</div><div class="step-desc">Schedule the pipeline and publish only when every check passes.</div><div class="step-tools">Airflow · GitHub Actions</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="inner contact-grid">
+    <div class="reveal">
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Ready to <em>Talk?</em></h2>
+      <p class="section-desc" style="margin-bottom:2.4rem">I'm open to analytics engineering, data analyst and BI roles across the UK and Europe: on-site, hybrid or remote.</p>
+      <div class="contact-item">
+        <div class="contact-icon"><svg class="i"><use href="#i-pin"/></svg></div>
+        <div><div class="contact-label">Availability</div><div class="contact-value">Available across the UK &amp; Europe</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><svg class="i"><use href="#i-mail"/></svg></div>
+        <div><div class="contact-label">Email</div><div class="contact-value"><a href="mailto:obaoriekwo@yahoo.com">obaoriekwo@yahoo.com</a></div></div>
+        <button class="copy" type="button" id="copyEmail" data-copy="obaoriekwo@yahoo.com">Copy</button>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><svg class="i"><use href="#i-phone"/></svg></div>
+        <div><div class="contact-label">Phone</div><div class="contact-value"><a href="tel:+447361490696">+44 7361 490696</a></div></div>
+        <button class="copy" type="button" id="copyPhone" data-copy="+447361490696">Copy</button>
+      </div>
+      <ul class="rtw-list" aria-label="Right to work and availability">
+        <li><svg class="i"><use href="#i-check"/></svg>Finnish citizen, EU right to work</li>
+        <li><svg class="i"><use href="#i-check"/></svg>UK pre-settled status</li>
+        <li><svg class="i"><use href="#i-check"/></svg>No visa sponsorship needed</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Remote, hybrid or on-site</li>
+      </ul>
+      <div class="social-title">Find me online</div>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/oba-oriekwo-96304879/" target="_blank" rel="noopener" class="social-link li" title="LinkedIn" aria-label="LinkedIn"><svg class="i"><use href="#i-li"/></svg></a>
+        <a href="https://github.com/obaoriekwo?tab=repositories" target="_blank" rel="noopener" class="social-link gh" title="GitHub" aria-label="GitHub"><svg class="i"><use href="#i-gh"/></svg></a>
+        <a href="mailto:obaoriekwo@yahoo.com" class="social-link em" title="Email" aria-label="Email"><svg class="i"><use href="#i-mail"/></svg></a>
+      </div>
+      <a class="cv-btn" href="cv/Oba_Oriekwo_CV.pdf" data-cv download target="_blank" rel="noopener"><svg class="i"><use href="#i-dl"/></svg>Download CV</a>
+    </div>
+    <div class="reveal">
+      <form class="contact-form" id="contactForm" novalidate>
+        <h3>Send a Message</h3>
+        <p class="form-sub">This opens your email app with the message ready to send.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">Name *</label>
+            <input type="text" id="fname" placeholder="Jane Smith" autocomplete="name">
+            <span class="field-error" id="err-fname">Please enter your name.</span>
+          </div>
+          <div class="form-group">
+            <label for="company">Company</label>
+            <input type="text" id="company" placeholder="Optional" autocomplete="organization">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="topic">Topic *</label>
+          <select id="topic">
+            <option value="">Select a topic…</option>
+            <option>Full-time role</option>
+            <option>Contract or freelance work</option>
+            <option>Analytics engineering project</option>
+            <option>Power BI or reporting project</option>
+            <option>Other</option>
+          </select>
+          <span class="field-error" id="err-topic">Please choose a topic.</span>
+        </div>
+        <div class="form-group">
+          <label for="message">Message *</label>
+          <textarea id="message" placeholder="Tell me about the role or project…"></textarea>
+          <span class="field-error" id="err-message">Please write at least 20 characters.</span>
+        </div>
+        <button class="btn-submit" type="submit"><svg class="i"><use href="#i-send"/></svg>Write Email</button>
+        <p class="form-note">Or email me directly at <a href="mailto:obaoriekwo@yahoo.com">obaoriekwo@yahoo.com</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Oba<span>Oriekwo</span></div>
+      <p class="footer-desc">Analytics Engineer and Data Analyst with UK and EU work rights, available across the UK and Europe. Pipelines, data models and BI solutions for healthcare, operations, sales and e-commerce.</p>
+      <div class="social-links" style="margin-top:1.5rem">
+        <a href="https://www.linkedin.com/in/oba-oriekwo-96304879/" target="_blank" rel="noopener" class="social-link li" aria-label="LinkedIn"><svg class="i"><use href="#i-li"/></svg></a>
+        <a href="https://github.com/obaoriekwo?tab=repositories" target="_blank" rel="noopener" class="social-link gh" aria-label="GitHub"><svg class="i"><use href="#i-gh"/></svg></a>
+        <a href="mailto:obaoriekwo@yahoo.com" class="social-link em" aria-label="Email"><svg class="i"><use href="#i-mail"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <ul class="footer-links"><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#about">About Me</a></li><li><a href="#skills">Skills</a></li><li><a href="#how">How I Work</a></li><li><a href="#contact">Contact</a></li></ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links"><li><a href="mailto:obaoriekwo@yahoo.com">obaoriekwo@yahoo.com</a></li><li><a href="tel:+447361490696">+44 7361 490696</a></li><li><a href="https://github.com/obaoriekwo?tab=repositories" target="_blank" rel="noopener">github.com/obaoriekwo</a></li><li><a href="cv/Oba_Oriekwo_CV.pdf" data-cv download target="_blank" rel="noopener">Download CV</a></li><li><a href="#contact">Available across the UK &amp; Europe</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© <span id="year">2026</span> Oba Oriekwo. All rights reserved.</div>
+    <div class="footer-copy"><a href="#hero">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<!-- PROJECT MODAL -->
+<div class="modal-overlay" id="modal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-header">
+      <div><div class="modal-kicker" id="mKicker"></div><h3 class="modal-title" id="mTitle"></h3></div>
+      <button class="modal-close" id="mClose" type="button" aria-label="Close details"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="modal-media" id="mMedia"></div>
+    <div class="modal-body">
+      <p id="mDesc"></p>
+      <ul class="modal-points" id="mPoints"></ul>
+      <div class="modal-tags" id="mTags"></div>
+      <div class="modal-links" id="mLinks"></div>
+      <span class="modal-note" id="mNote"></span>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"><svg class="i" style="color:var(--gold)"><use href="#i-check"/></svg><span id="toastMsg">Done</span></div>
+<button id="btt" type="button" aria-label="Back to top"><svg class="i"><use href="#i-up"/></svg></button>
+
+<script>
+/* ============ DATA: edit this list to update projects ============ */
+const RENDER_NOTE = "Hosted on a free tier, so the demo can take up to a minute to wake up.";
+const PROJECTS = [
+  {
+    name: "HealthFlow: Healthcare Data Platform", type: ["healthcare", "engineering"], badge: "Featured",
+    domain: "Healthcare · Analytics engineering",
+    thumb: { type: "image", src: "assets/projects/healthflow.jpg?v=3", alt: "HealthFlow dashboard: 46,990 encounters from 9,258 patients, ELT pipeline from 759 deliveries to 48,278 gold fact rows, and 92 automated checks." },
+    problem: "Hospital reporting built from daily file drops from two systems, where late, duplicate or broken files can silently corrupt the numbers.",
+    arch: ["Raw files", "Python", "PostgreSQL", "dbt + 85 tests", "Dashboard"],
+    desc: "An ELT platform that rebuilds a year of hospital activity from raw files every night, and publishes only when every test passes.",
+    metric: ["47K", "encounters, rebuilt nightly"],
+    scorecard: [["47K", "encounters modelled"], ["92", "automated checks"], ["750+", "daily source files"]],
+    points: [
+      "Ingests 750+ daily file deliveries from two hospital systems through Bronze, Raw, Staging and Gold layers, with bad files quarantined and every record version kept.",
+      "dbt project with 15 models, 3 seeds and 85 data tests, plus 7 reconciliation checks (92 in all), feeding a star schema in PostgreSQL, orchestrated with Airflow and rebuilt nightly by GitHub Actions.",
+      "Dashboard covers about 47,000 encounters across 9,200+ patients over a rolling 12 months, tracking length of stay, 30-day readmissions (excluding planned returns) and emergency visits seen within 4 hours.",
+      "Patient data is fully synthetic, generated with Synthea."
+    ],
+    tools: ["Python", "dbt", "PostgreSQL", "Airflow", "GitHub Actions"],
+    links: [["Live dashboard", "https://obaoriekwo.github.io/healthflow-healthcare-data-platform/"], ["Pipeline status", "https://obaoriekwo.github.io/healthflow-healthcare-data-platform/pipeline.html"], ["Data model", "https://obaoriekwo.github.io/healthflow-healthcare-data-platform/model.html"], ["Source code", "https://github.com/obaoriekwo/healthflow-healthcare-data-platform"]]
+  },
+  {
+    name: "AeroLake: Medallion Data Lake", type: ["engineering"], badge: "Data Engineering",
+    domain: "Airport operations · AWS",
+    thumb: { type: "image", src: "assets/projects/aerolake.jpg?v=4", alt: "AeroLake data lake: 14,000 records from 8 source feeds through Bronze, Silver and Gold layers on S3, Glue and Athena, with zero quality failures." },
+    problem: "Airport operations data scattered across eight source feeds, with no single trusted view for analysis.",
+    arch: ["8 feeds", "S3 Bronze", "Python Silver", "Athena Gold", "Dashboard"],
+    desc: "An end-to-end AWS data lake that moves 14,000 airport operations records from 8 source feeds through Bronze, Silver and Gold layers into an analytics dashboard.",
+    metric: ["14,000", "records, zero quality failures"],
+    points: [
+      "Raw data lands as Parquet in S3, is cleansed and validated in Python, and is modelled into Gold marts queried with Athena.",
+      "Covers flights, passengers, retail, baggage, security, maintenance and staff shifts.",
+      "Processes 14,000 records from 8 source feeds with zero recorded quality failures.",
+      "Gold marts report 1,000 flights at 69.3% on-time with a 16-minute average delay, 2,500 passengers and 2,800 bags, with delays broken down by root cause.",
+      "Dashboard shows flight volume and on-time performance, delay root causes, flights by airline and passenger nationality mix, plus a Silver-layer data quality report.",
+      "Access to the buckets and queries is governed with IAM."
+    ],
+    tools: ["AWS S3", "AWS Glue", "Athena", "Python", "Parquet", "IAM"],
+    links: [["Live dashboard", "https://aerolake-datalake-dashboard.onrender.com/"], ["Source code", "https://github.com/obaoriekwo/aerolake-datalake-Project"]],
+    note: RENDER_NOTE
+  },
+  {
+    name: "DVDRental ETL & Analytics", type: ["engineering"], badge: "Data Engineering",
+    domain: "Sales & rental analytics · Python",
+    thumb: { type: "image", src: "assets/projects/dvdrental.jpg?v=4", alt: "DVDRental ETL: 15 PostgreSQL tables into 3 summary tables served by a Flask API to 8 dashboard views." },
+    problem: "Revenue reporting that depended on manual, multi-join SQL queries run by hand.",
+    arch: ["PostgreSQL", "Python ETL", "Summary tables", "Flask API", "Dashboard"],
+    desc: "A full-stack ETL and revenue analytics app on the dvdrental database, with a one-click pipeline and live logs.",
+    metric: ["$61,312", "revenue across 16,044 rentals"],
+    points: [
+      "Python ETL pipeline builds film, customer and actor summary tables and exports the results as JSON.",
+      "A Flask REST API serves KPIs and chart data for revenue trends, top films, customer lifetime value, store comparison and inventory.",
+      "An ETL control panel runs the pipeline from the browser, with a live progress bar and log output.",
+      "Dashboard reports $61,312.04 revenue from 16,044 rentals by 599 customers across 2 stores, with a $4.20 average payment (Feb–May 2007).",
+      "Telegraph Voyage is the top film by revenue, and Sports the top category.",
+      "Deployed on Render with a managed PostgreSQL database."
+    ],
+    tools: ["Python", "Flask", "PostgreSQL", "REST API", "Chart.js"],
+    links: [["Live dashboard", "https://dvdrental-etl-dashboard.onrender.com/"], ["Source code", "https://github.com/obaoriekwo/dvdrental_etl/tree/main/dvdrental_etl"]],
+    note: RENDER_NOTE
+  },
+  {
+    name: "Fleetline: Real-Time Streaming Pipeline", type: ["engineering"], badge: "Streaming",
+    domain: "Rideshare operations · Kafka & Spark",
+    thumb: { type: "image", src: "assets/projects/fleetline.jpg", alt: "Fleetline operations dashboard in demo mode: trips, events per minute, trip status, trips by city and Kafka, Spark, EMR and Postgres pipeline health." },
+    problem: "Rideshare trip and driver-location events arrive continuously, and operations teams need live metrics without querying raw storage.",
+    arch: ["Event producer", "Kafka", "Spark Streaming", "S3 + Postgres", "FastAPI", "Dashboard"],
+    desc: "A streaming pipeline that moves rideshare events through Kafka and Spark Structured Streaming into S3 and Postgres, served to a live operations dashboard through FastAPI.",
+    metric: ["1M+", "events/day the pipeline is designed for"],
+    points: [
+      "Kafka topics for trip events and driver locations, designed for a replication factor of 3 so a broker failure loses no unread messages.",
+      "Spark Structured Streaming archives raw events to S3 by date and hour and upserts 1-minute window aggregates into Postgres, with S3 checkpoints so a failed job resumes where it stopped.",
+      "A FastAPI read layer feeds the dashboard. Kafka and Spark run locally with Docker Compose; an always-on MSK and EMR cluster would cost about $1,000 a month, so the hosted demo uses a simulator."
+    ],
+    tools: ["Apache Kafka", "Spark Structured Streaming", "AWS S3", "AWS EMR", "PostgreSQL", "FastAPI", "Docker"],
+    links: [["Live dashboard", "https://fleetline-complete2-real-time-pipeline.onrender.com/"], ["Source code", "https://github.com/obaoriekwo/fleetline-complete2--Real-time-pipeline-"]],
+    note: RENDER_NOTE
+  },
+  {
+    name: "Hospital Operations Dashboard", type: ["healthcare", "bi"], badge: "Healthcare",
+    domain: "Healthcare · Power BI",
+    thumb: { type: "image", src: "assets/projects/hospital-ops-overview.jpg?v=4", alt: "Hospital operations overview: 56.6% overall refusal rate, with capacity, demand, staffing and outcomes for each hospital service." },
+    problem: "Four hospital services turning patients away, with capacity, demand and staffing data split across four separate files.",
+    arch: ["4 source files", "Power Query", "Star schema", "DAX", "Power BI"],
+    desc: "A four-page Power BI dashboard on capacity, demand, staffing and patient outcomes across four hospital services in 2025.",
+    metric: ["56.6%", "of requests refused, found and explained"],
+    points: [
+      "Combined four separate files into one star-schema model covering 13,493 patient requests, staffing and 1,000 patient stays.",
+      "7,642 of 13,493 requests (56.6%) were refused; emergency accounts for about two-thirds of refusals (80.9% of its requests, against 17.9% in ICU).",
+      "Capacity ran at 92.7% utilisation with 60.0% staffing coverage across the year.",
+      "Flu weeks pushed refusals to 78.2% against 50.5% in normal weeks; Emergency refused 5,008 of 6,193 requests (80.9%).",
+      "Built on synthetic Kaggle data, so no real patient information is involved."
+    ],
+    tools: ["Power BI", "DAX", "Power Query", "Star schema"],
+    links: [["Live dashboard", "https://app.powerbi.com/view?r=eyJrIjoiMzBmMmNkMmUtYzE3NC00OWFhLWE4ZWItZDQyMjc0YzIyOGM1IiwidCI6ImZiZDJmMDQ1LWIzNGMtNDY3My05NTM0LThmMjM3NDM1NWNlYyIsImMiOjh9"]]
+  },
+  {
+    name: "Hospital Analytics Dashboard", type: ["healthcare", "bi"], badge: "Healthcare",
+    domain: "Healthcare · Power BI",
+    thumb: { type: "image", src: "assets/projects/hospital-analytics.jpg?v=3", alt: "Patient encounters analytics: 974 patients and 28,000+ encounters from 2010 to 2021, modelled in Power Query, a star schema and DAX." },
+    problem: "Readmission risk, insurance gaps and cost drivers hidden across a decade of patient encounter records.",
+    arch: ["Encounter CSVs", "Power Query", "Star schema", "DAX", "Power BI"],
+    desc: "A Power BI analysis of synthetic patient encounters for 974 patients from 2010 to 2021, surfacing readmission risk, insurance gaps and cost drivers.",
+    metric: ["28,000+", "patient encounters analysed"],
+    points: ["Covers 28,000+ encounters for 974 patients across 2010–2021.", "Found a 64.09% 30-day readmission rate (18K readmissions) and that 48.71% of encounters had zero insurance coverage, mostly ambulatory visits.", "Claims total $101.51M, averaging $3.64K per claim; Medicaid and uninsured patients carry the highest average claim cost.", "Data cleaned and shaped in Power Query, then modelled as a star schema.", "Measures for readmissions, insurance coverage and cost written in DAX."],
+    tools: ["Power BI", "DAX", "Power Query", "Star schema"],
+    links: [["Live dashboard", "https://app.powerbi.com/view?r=eyJrIjoiNjAwY2ZhODctZTVjNS00YWY2LWI1NGQtMzllNTQ3YWY1YTc4IiwidCI6ImZiZDJmMDQ1LWIzNGMtNDY3My05NTM0LThmMjM3NDM1NWNlYyIsImMiOjh9"]]
+  }
+];
+const TABS = [["all", "All"], ["engineering", "Data Engineering"], ["healthcare", "Healthcare"], ["bi", "Power BI"]];
+const ROLES = ["Analytics Engineer", "Healthcare Data Analyst", "Power BI Developer", "Data Pipeline Builder"];
+
+/* ============ HELPERS ============ */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const icon = id => `<svg class="i"><use href="#${id}"/></svg>`;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let toastTimer;
+function toast(msg) { $("#toastMsg").textContent = msg; $("#toast").classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => $("#toast").classList.remove("show"), 3200); }
+function art(t) {
+  if (t.type === "image") return `<div class="art"><img src="${esc(t.src)}" alt="${esc(t.alt)}" loading="lazy"></div>`;
+  if (t.type === "flow") return `<div class="art"><div class="t-flow">${t.stages.map(s => `<div><span class="dot ${s[0]}"></span>${esc(s[1])}<small>${esc(s[2])}</small></div>`).join("")}</div></div>`;
+  return `<div class="art" aria-hidden="true"><div class="t-bars">${t.bars.map((h, i) => `<span class="${i === t.hi ? "hi" : ""}" style="height:${h}%"></span>`).join("")}</div></div>`;
+}
+const liveLink = p => p.links.find(l => l[1] && !/github\.com/.test(l[1]));
+
+/* ============ PROJECTS ============ */
+$("#tabs").innerHTML = TABS.map(([k, l]) => {
+  const n = k === "all" ? PROJECTS.length : PROJECTS.filter(p => p.type.includes(k)).length;
+  return `<button class="filter-tab" type="button" data-f="${k}" aria-pressed="${k === "all"}">${l}<span class="n">${n}</span></button>`;
+}).join("");
+$("#grid").innerHTML = PROJECTS.map((p, i) => {
+  const live = liveLink(p), gh = p.links.find(l => /github\.com/.test(l[1]));
+  return `<article class="card reveal" data-type="${p.type.join(" ")}">
+    <div class="gallery">
+      ${art(p.thumb)}
+      <span class="badge">${esc(p.badge)}</span>
+      <span class="status ${live ? "" : "case"}">${live ? "Live demo" : "Case study"}</span>
+    </div>
+    <div class="card-body">
+      <h3 class="card-name">${esc(p.name)}</h3>
+      <div class="card-loc">${icon("i-tag")}${esc(p.domain)}</div>
+      ${p.problem ? `<p class="card-desc"><b>Problem</b>${esc(p.problem)}</p>` : `<div></div>`}
+      <p class="card-desc"><b>Solution</b>${esc(p.desc)}</p>
+      ${p.arch ? `<div class="arch" aria-label="Architecture: ${esc(p.arch.join(" to "))}"><b>Architecture</b>${p.arch.map(a => `<span>${esc(a)}</span>`).join("<i aria-hidden=\"true\">→</i>")}</div>` : `<div></div>`}
+      <div class="feats">${p.tools.map(t => `<span class="feat">${esc(t)}</span>`).join("")}</div>
+      ${p.scorecard ? `<div class="metric scorecard">${p.scorecard.map(m => `<div><span class="metric-num">${esc(m[0])}</span><span class="metric-unit">${esc(m[1])}</span></div>`).join("")}</div>` : p.metric ? `<div class="metric"><span class="metric-num">${esc(p.metric[0])}</span><span class="metric-unit">${esc(p.metric[1])}</span></div>` : `<div class="metric"></div>`}
+      <div class="card-actions">
+        <button class="btn-book" type="button" id="details-${i}" data-i="${i}">View Details</button>
+        ${live ? `<a class="btn-cal" href="${esc(live[1])}" target="_blank" rel="noopener">${icon("i-ext")}Live</a>` : ""}
+        ${gh ? `<a class="btn-cal btn-gh" href="${esc(gh[1])}" target="_blank" rel="noopener" title="GitHub repository" aria-label="GitHub repository: ${esc(p.name)}">${icon("i-gh")}</a>` : ""}
+      </div>
+    </div>
+  </article>`;
+}).join("");
+$("#tabs").addEventListener("click", e => {
+  const b = e.target.closest(".filter-tab"); if (!b) return;
+  $("#tabs").querySelectorAll(".filter-tab").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const f = b.dataset.f;
+  document.querySelectorAll(".card").forEach(c => {
+    const show = f === "all" || c.dataset.type.split(" ").includes(f);
+    c.classList.toggle("hide", !show); c.classList.remove("pending", "pop");
+    if (show && !reduce) { void c.offsetWidth; c.classList.add("pop"); }
+  });
+});
+
+/* ============ MODAL ============ */
+const modal = $("#modal"); let lastFocus;
+function openModal(i) {
+  const p = PROJECTS[i];
+  $("#mKicker").textContent = p.domain; $("#mTitle").textContent = p.name;
+  $("#mMedia").innerHTML = art(p.thumb); $("#mDesc").textContent = (p.problem ? p.problem + " " : "") + p.desc;
+  $("#mPoints").innerHTML = p.points.map(x => `<li>${esc(x)}</li>`).join(""); $("#mPoints").hidden = !p.points.length;
+  $("#mTags").innerHTML = p.tools.map(t => `<span class="modal-tag">${esc(t)}</span>`).join("");
+  $("#mLinks").innerHTML = p.links.map((l, k) => l[1]
+    ? `<a class="${k === 0 ? "btn-primary" : "btn-dark"}" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`
+    : `<span class="btn-primary btn-disabled" aria-disabled="true">${esc(l[0])}: link coming soon</span>`).join("");
+  $("#mNote").textContent = p.note || "";
+  lastFocus = document.activeElement;
+  modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden";
+  $("#mClose").focus();
+}
+function closeModal() { modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+$("#grid").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) openModal(+b.dataset.i); });
+$("#mClose").addEventListener("click", closeModal);
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+
+/* ============ NAV, MOBILE MENU, PROGRESS ============ */
+const nav = $("#nav"), ham = $("#hamburger"), menu = $("#mobileMenu"), btt = $("#btt");
+function onScroll() {
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  nav.classList.toggle("scrolled", y > 50); btt.classList.toggle("show", y > 800);
+  $("#progress").style.width = (h > 0 ? y / h * 100 : 0) + "%";
+}
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+btt.addEventListener("click", () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }));
+function setMenu(open) { ham.classList.toggle("open", open); menu.classList.toggle("open", open); ham.setAttribute("aria-expanded", open); ham.setAttribute("aria-label", open ? "Close menu" : "Open menu"); document.body.style.overflow = open ? "hidden" : ""; }
+ham.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+menu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+const links = [...document.querySelectorAll(".nav-links a")];
+if ("IntersectionObserver" in window) {
+  const spy = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("main section[id]").forEach(s => spy.observe(s));
+}
+
+/* ============ REVEAL + COUNTERS + ROLE ============ */
+if (!reduce && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.remove("pending"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal").forEach((el, i) => {
+    if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("pending"); if (el.matches(".card, .skill-card")) el.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(el); }
+  });
+  const counters = document.querySelectorAll("[data-target]");
+  const cio = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target, to = +el.dataset.target, t0 = performance.now();
+    (function step(now) { const t = Math.min(1, (now - t0) / 1500); el.textContent = Math.round(to * (1 - Math.pow(1 - t, 3))).toLocaleString("en"); if (t < 1) requestAnimationFrame(step); })(t0);
+    cio.unobserve(el);
+  }), { threshold: .6 });
+  counters.forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.textContent = "0"; } cio.observe(el); });
+  const role = $("#role"); if (role) { let r = 0, n = ROLES[0].length, del = true;
+  setTimeout(function tick() {
+    n += del ? -1 : 1; role.textContent = ROLES[r].slice(0, n);
+    let w = del ? 40 : 80;
+    if (del && n === 0) { del = false; r = (r + 1) % ROLES.length; w = 300; } else if (!del && n === ROLES[r].length) { del = true; w = 2200; }
+    setTimeout(tick, w);
+  }, 2600); }
+}
+
+/* ============ VIDEO, PHOTO, COPY, FORM ============ */
+const vid = $("#hero-video"), vBtn = $("#vidToggle");
+function setVid(play) { try { play ? vid.play().catch(() => {}) : vid.pause(); } catch (e) {} $("#icoVid").innerHTML = `<use href="#${play ? "i-pause" : "i-play"}"/>`; vBtn.setAttribute("aria-label", play ? "Pause background video" : "Play background video"); }
+if (reduce) setVid(false);
+vBtn.addEventListener("click", () => setVid(vid.paused));
+const photo = $("#photo"), showPhoto = () => { photo.hidden = false; $("#photoFallback").hidden = true; };
+photo.addEventListener("load", showPhoto); if (photo.complete && photo.naturalWidth) showPhoto();
+document.querySelectorAll(".copy[data-copy]").forEach(b => b.addEventListener("click", () => {
+  try { navigator.clipboard.writeText(b.dataset.copy).then(() => toast("Copied " + b.dataset.copy), () => toast(b.dataset.copy)); } catch (e) { toast(b.dataset.copy); }
+}));
+function check(id, ok) { $("#" + id).classList.toggle("error", !ok); $("#err-" + id).classList.toggle("show", !ok); return ok; }
+$("#contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#fname").value.trim(), topic = $("#topic").value, msg = $("#message").value.trim(), co = $("#company").value.trim();
+  if (![check("fname", !!name), check("topic", !!topic), check("message", msg.length >= 20)].every(Boolean)) return;
+  const href = `mailto:obaoriekwo@yahoo.com?subject=${encodeURIComponent(topic + " (from your portfolio)")}&body=${encodeURIComponent(msg + "\n\n" + name + (co ? "\n" + co : ""))}`;
+  try { location.href = href; } catch (err) {}
+  toast("Your email app should open with the message ready to send.");
+});
+/* ============ CV DOWNLOAD (through the viewer's download prompt when available) ============ */
+let dl = null;
+try { window.claude && claude.use && claude.use("downloads").then(d => { dl = d; }, () => {}); } catch (e) {}
+document.addEventListener("click", async e => {
+  const a = e.target.closest("a[data-cv]"); if (!a || !dl) return;
+  e.preventDefault();
+  try {
+    const blob = await (await fetch(a.getAttribute("href"))).blob();
+    await dl.save({ filename: "Oba_Oriekwo_CV.pdf", data: blob });
+    toast("CV downloaded.");
+  } catch (err) {
+    if (err && err.code === "declined") return;
+    if (err && err.code === "rate_limited") { toast("A download prompt is already open."); return; }
+    toast("Couldn't start the download. Email me and I'll send my CV.");
+  }
+});
+$("#year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
