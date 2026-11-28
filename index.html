@@ -618,7 +618,7 @@ footer { background: var(--dark); padding: 60px 5% 30px; }
     <div class="reveal">
       <form class="contact-form" id="contactForm" novalidate>
         <h3>Send a Message</h3>
-        <p class="form-sub">This opens your email app with the message ready to send.</p>
+        <p class="form-sub">Your message comes straight to my inbox. I usually reply within a day.</p>
         <div class="form-row">
           <div class="form-group">
             <label for="fname">Name *</label>
@@ -626,10 +626,16 @@ footer { background: var(--dark); padding: 60px 5% 30px; }
             <span class="field-error" id="err-fname">Please enter your name.</span>
           </div>
           <div class="form-group">
-            <label for="company">Company</label>
-            <input type="text" id="company" placeholder="Optional" autocomplete="organization">
+            <label for="femail">Email *</label>
+            <input type="email" id="femail" placeholder="jane@company.com" autocomplete="email">
+            <span class="field-error" id="err-femail">Please enter a valid email so I can reply.</span>
           </div>
         </div>
+        <div class="form-group">
+          <label for="company">Company</label>
+          <input type="text" id="company" placeholder="Optional" autocomplete="organization">
+        </div>
+        <input type="checkbox" id="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
         <div class="form-group">
           <label for="topic">Topic *</label>
           <select id="topic">
@@ -647,7 +653,7 @@ footer { background: var(--dark); padding: 60px 5% 30px; }
           <textarea id="message" placeholder="Tell me about the role or project…"></textarea>
           <span class="field-error" id="err-message">Please write at least 20 characters.</span>
         </div>
-        <button class="btn-submit" type="submit"><svg class="i"><use href="#i-send"/></svg>Write Email</button>
+        <button class="btn-submit" type="submit" id="sendBtn"><svg class="i"><use href="#i-send"/></svg><span>Send Message</span></button>
         <p class="form-note">Or email me directly at <a href="mailto:obaoriekwo@yahoo.com">obaoriekwo@yahoo.com</a></p>
       </form>
     </div>
@@ -944,13 +950,29 @@ document.querySelectorAll(".copy[data-copy]").forEach(b => b.addEventListener("c
   try { navigator.clipboard.writeText(b.dataset.copy).then(() => toast("Copied " + b.dataset.copy), () => toast(b.dataset.copy)); } catch (e) { toast(b.dataset.copy); }
 }));
 function check(id, ok) { $("#" + id).classList.toggle("error", !ok); $("#err-" + id).classList.toggle("show", !ok); return ok; }
-$("#contactForm").addEventListener("submit", e => {
+/* Contact form: sent through Web3Forms (https://web3forms.com). Paste your access key below. */
+const W3F_KEY = "89a61c6b-9532-4f16-ad24-a13b8dac7fa9";
+["fname", "femail", "topic", "message"].forEach(id => { const el = $("#" + id); const off = () => { el.classList.remove("error"); $("#err-" + id).classList.remove("show"); }; el.addEventListener("input", off); el.addEventListener("change", off); });
+$("#contactForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const name = $("#fname").value.trim(), topic = $("#topic").value, msg = $("#message").value.trim(), co = $("#company").value.trim();
-  if (![check("fname", !!name), check("topic", !!topic), check("message", msg.length >= 20)].every(Boolean)) return;
-  const href = `mailto:obaoriekwo@yahoo.com?subject=${encodeURIComponent(topic + " (from your portfolio)")}&body=${encodeURIComponent(msg + "\n\n" + name + (co ? "\n" + co : ""))}`;
-  try { location.href = href; } catch (err) {}
-  toast("Your email app should open with the message ready to send.");
+  const name = $("#fname").value.trim(), email = $("#femail").value.trim(), topic = $("#topic").value, msg = $("#message").value.trim(), co = $("#company").value.trim();
+  const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (![check("fname", !!name), check("femail", okEmail), check("topic", !!topic), check("message", msg.length >= 20)].every(Boolean)) return;
+  if ($("#botcheck").checked) return;
+  const mailto = () => { location.href = `mailto:obaoriekwo@yahoo.com?subject=${encodeURIComponent(topic + " (from your portfolio)")}&body=${encodeURIComponent(msg + "\n\n" + name + "\n" + email + (co ? "\n" + co : ""))}`; };
+  if (!W3F_KEY) { mailto(); toast("Your email app should open with the message ready to send."); return; }
+  const btn = $("#sendBtn"), label = btn.querySelector("span"); btn.disabled = true; label.textContent = "Sending…";
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ access_key: W3F_KEY, subject: `${topic} (from your portfolio)`, from_name: "Portfolio contact form", name, email, replyto: email, company: co || "-", topic, message: msg, botcheck: false })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.success) throw new Error(data.message || res.status);
+    e.target.reset(); toast("Thanks, your message has been sent. I'll reply soon.");
+  } catch (err) {
+    toast("Sorry, the message didn't send. Your email app will open instead."); mailto();
+  } finally { btn.disabled = false; label.textContent = "Send Message"; }
 });
 /* ============ CV DOWNLOAD (through the viewer's download prompt when available) ============ */
 let dl = null;
